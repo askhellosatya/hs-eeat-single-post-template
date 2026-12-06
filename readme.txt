@@ -4,7 +4,7 @@ Tags: author box, table of contents, faq schema, single post template, eeat
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.5
+Stable tag: 1.3.6
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -150,6 +150,10 @@ This plugin does not connect to any external service by itself.
 6. The settings page.
 
 == Changelog ==
+
+= 1.3.6 =
+
+* Update tested version from 7.2 to 7.1
 
 = 1.3.5 =
 
