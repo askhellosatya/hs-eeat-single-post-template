@@ -2,7 +2,7 @@
 Contributors: hellosatya
 Tags: author box, table of contents, faq schema, single post template, eeat
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.3.6
 License: GPLv3 or later
@@ -151,17 +151,13 @@ This plugin does not connect to any external service by itself.
 
 == Changelog ==
 
-= 1.3.6 =
-
-* Update tested version from 7.2 to 7.1
-
 = 1.3.5 =
 
-* Update tested version to 7.2 in readme.txt (#24)
+* Update tested version to 7.2 in readme.txt
 
 = 1.3.4 =
 
-* Fix a crash when the E-E-A-T section block showing the table of contents is placed inside a post (#20)
+* Fix a crash when the E-E-A-T section block showing the table of contents is placed inside a post
 
 = 1.3.3 =
 
@@ -173,21 +169,21 @@ This plugin does not connect to any external service by itself.
 
 = 1.3.1 =
 
-* Fix the sidebar's table of contents covering the related posts while scrolling (#12)
+* Fix the sidebar's table of contents covering the related posts while scrolling
 
 = 1.3.0 =
 
-* Rename the plugin to HS EEAT Single Post Template and rewrite the readme (#10)
+* Rename the plugin to HS EEAT Single Post Template and rewrite the readme
 
 = 1.2.0 =
 
 * Redesign the single post template: summary and author details under the title, featured image above or below, sticky table of contents, share buttons and related posts (#7)
-* Show social icons for the author's profile links in the author box (#8)
+* Show social icons for the author's profile links in the author box
 
 = 1.1.0 =
 
-* Add an E-E-A-T single post layout: author byline, quick answer, disclosure, FAQ, sources and author box (#3)
-* Add Article, Person and FAQPage schema to posts (#4)
+* Add an E-E-A-T single post layout: author byline, quick answer, disclosure, FAQ, sources and author box
+* Add Article, Person and FAQPage schema to posts
 
 = 1.0.0 =
 
