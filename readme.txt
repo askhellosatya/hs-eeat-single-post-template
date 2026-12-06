@@ -2,7 +2,7 @@
 Contributors: hellosatya
 Tags: author box, table of contents, faq schema, single post template, eeat
 Requires at least: 6.5
-Tested up to: 7.2
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.3.5
 License: GPLv3 or later
