@@ -2,40 +2,40 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: HS EEAT Single Post Template – Author Box, TOC & FAQ Schema 1.3.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hs-eeat-single-post-template\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T21:20:12+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-30T16:37:04+00:00\n"
+"Project-Id-Version: HS EEAT Single Post Template – Author Box, TOC & FAQ Schema 1.3.7\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hs-eeat-single-post-template\n"
 "X-Domain: hs-eeat-single-post-template\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: hs-eeat-single-post-template.php
+#: hs-eeat-single-post-template.php:3
 msgid "HS EEAT Single Post Template – Author Box, TOC & FAQ Schema"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: hs-eeat-single-post-template.php
+#: hs-eeat-single-post-template.php:4
 msgid "https://github.com/askhellosatya/hs-eeat-single-post-template"
 msgstr ""
 
 #. Description of the plugin
-#: hs-eeat-single-post-template.php
+#: hs-eeat-single-post-template.php:5
 msgid "A clean single post template that builds reader trust: author box with credentials, sticky table of contents, FAQ, sources and E-E-A-T schema."
 msgstr ""
 
 #. Author of the plugin
-#: hs-eeat-single-post-template.php
+#: hs-eeat-single-post-template.php:9
 msgid "Satyam Vishwakarma"
 msgstr ""
 
 #. Author URI of the plugin
-#: hs-eeat-single-post-template.php
+#: hs-eeat-single-post-template.php:10
 msgid "https://hellosatya.com"
 msgstr ""
 
@@ -93,7 +93,7 @@ msgid "These details show readers and search engines who wrote this post and why
 msgstr ""
 
 #: src/Admin/PostFields.php:83
-#: src/Admin/Settings.php:78
+#: src/Admin/Settings.php:79
 #: build/section/index.js:1
 msgid "Summary"
 msgstr ""
@@ -103,7 +103,7 @@ msgid "One or two sentences under the title that answer the post's main question
 msgstr ""
 
 #: src/Admin/PostFields.php:89
-#: templates/parts/disclosure.php:14
+#: templates/parts/disclosure.php:18
 #: build/section/index.js:1
 msgid "Disclosure"
 msgstr ""
@@ -117,7 +117,9 @@ msgid "Sponsorships, affiliate links or anything you received for free."
 msgstr ""
 
 #: src/Admin/PostFields.php:101
-#: templates/parts/faq.php:17
+#: src/Blocks/Patterns.php:156
+#: src/Frontend/Frontend.php:384
+#: templates/parts/faq.php:22
 msgid "Frequently asked questions"
 msgstr ""
 
@@ -126,6 +128,7 @@ msgid "Add a question"
 msgstr ""
 
 #: src/Admin/PostFields.php:114
+#: src/Frontend/Frontend.php:385
 #: templates/parts/sources.php:17
 #: build/section/index.js:1
 msgid "Sources"
@@ -167,252 +170,309 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: src/Admin/Settings.php:51
+#: src/Admin/Settings.php:52
 msgid "Post layout"
 msgstr ""
 
-#: src/Admin/Settings.php:52
+#: src/Admin/Settings.php:53
 msgid "Where the E-E-A-T parts appear on single posts, and which ones show."
 msgstr ""
 
-#: src/Admin/Settings.php:56
+#: src/Admin/Settings.php:57
 msgid "Placement"
 msgstr ""
 
-#: src/Admin/Settings.php:59
+#: src/Admin/Settings.php:60
 msgid "Replace the single post template"
 msgstr ""
 
-#: src/Admin/Settings.php:60
+#: src/Admin/Settings.php:61
 msgid "Inside the post content (keeps the theme's layout)"
 msgstr ""
 
-#: src/Admin/Settings.php:61
+#: src/Admin/Settings.php:62
 msgid "Only where I add the E-E-A-T section block"
 msgstr ""
 
-#: src/Admin/Settings.php:63
+#: src/Admin/Settings.php:64
 msgid "Replace the single post template uses the plugin's two-column layout: the post on the left, and a sticky table of contents, share buttons and related posts on the right. Inside the post content keeps your theme's layout and adds the parts before and after the text."
 msgstr ""
 
-#: src/Admin/Settings.php:67
+#: src/Admin/Settings.php:68
 msgid "Featured image"
 msgstr ""
 
-#: src/Admin/Settings.php:70
+#: src/Admin/Settings.php:71
 msgid "Below the title, summary and author"
 msgstr ""
 
-#: src/Admin/Settings.php:71
+#: src/Admin/Settings.php:72
 msgid "Above the title"
 msgstr ""
 
-#: src/Admin/Settings.php:72
+#: src/Admin/Settings.php:73
 msgid "Don't show it"
 msgstr ""
 
-#: src/Admin/Settings.php:74
+#: src/Admin/Settings.php:75
 msgid "Used by \"Replace the single post template\"."
 msgstr ""
 
-#: src/Admin/Settings.php:79
+#: src/Admin/Settings.php:80
 msgid "Show a summary under the title: the post's own summary, or else its excerpt."
 msgstr ""
 
-#: src/Admin/Settings.php:84
+#: src/Admin/Settings.php:85
 #: build/section/index.js:1
 msgid "Author and dates"
 msgstr ""
 
-#: src/Admin/Settings.php:85
+#: src/Admin/Settings.php:86
 msgid "Show the author, their job title, the dates and who reviewed the post."
 msgstr ""
 
-#: src/Admin/Settings.php:90
+#: src/Admin/Settings.php:91
 msgid "Reading time"
 msgstr ""
 
-#: src/Admin/Settings.php:91
+#: src/Admin/Settings.php:92
 msgid "Show an estimated reading time next to the dates."
 msgstr ""
 
-#: src/Admin/Settings.php:96
+#: src/Admin/Settings.php:97
 msgid "Updated date"
 msgstr ""
 
-#: src/Admin/Settings.php:97
+#: src/Admin/Settings.php:98
 msgid "Show when the post was last updated, if that was at least a day after it was published."
 msgstr ""
 
-#: src/Admin/Settings.php:102
+#: src/Admin/Settings.php:103
 #: build/section/index.js:1
 msgid "Author box"
 msgstr ""
 
-#: src/Admin/Settings.php:103
+#: src/Admin/Settings.php:104
 msgid "Show the author's bio, expertise and social icons after the post."
 msgstr ""
 
-#: src/Admin/Settings.php:108
-msgid "Accent colour"
+#: src/Admin/Settings.php:109
+msgid "FAQ style"
+msgstr ""
+
+#: src/Admin/Settings.php:113
+msgid "Questions that open when clicked"
 msgstr ""
 
 #: src/Admin/Settings.php:114
+msgid "Questions with their answers showing"
+msgstr ""
+
+#: src/Admin/Settings.php:116
+msgid "For the FAQ in the E-E-A-T details box. To place an FAQ anywhere in a post or page, insert the FAQ pattern in the editor."
+msgstr ""
+
+#: src/Admin/Settings.php:120
+msgid "Theme colour"
+msgstr ""
+
+#: src/Admin/Settings.php:121
+msgid "Use the theme's own accent colour when it has one. The colour below is used otherwise."
+msgstr ""
+
+#: src/Admin/Settings.php:127
+msgid "Accent colour"
+msgstr ""
+
+#: src/Admin/Settings.php:133
 msgid "Sidebar"
 msgstr ""
 
-#: src/Admin/Settings.php:115
+#: src/Admin/Settings.php:134
 msgid "The right-hand column of the single post template. On small screens the table of contents moves to the top of the post and the rest below it. With \"Inside the post content\", these show before and after the text instead."
 msgstr ""
 
-#: src/Admin/Settings.php:119
-#: templates/parts/toc.php:23
+#: src/Admin/Settings.php:138
+#: templates/parts/toc.php:24
 #: build/section/index.js:1
 msgid "Table of contents"
 msgstr ""
 
-#: src/Admin/Settings.php:120
-msgid "Built from the headings in the post. It stays in view while readers scroll."
+#: src/Admin/Settings.php:139
+msgid "Built from the headings in the post. It stays in view while readers scroll, highlights the section being read and shows reading progress."
 msgstr ""
 
-#: src/Admin/Settings.php:125
+#: src/Admin/Settings.php:144
 msgid "Headings in the table of contents"
 msgstr ""
 
-#: src/Admin/Settings.php:128
+#: src/Admin/Settings.php:147
 msgid "Main headings (H2)"
 msgstr ""
 
-#: src/Admin/Settings.php:129
+#: src/Admin/Settings.php:148
 msgid "Main headings and subheadings (H2 and H3)"
 msgstr ""
 
-#: src/Admin/Settings.php:134
+#: src/Admin/Settings.php:153
 msgid "Minimum headings"
 msgstr ""
 
-#: src/Admin/Settings.php:135
+#: src/Admin/Settings.php:154
 msgid "Posts with fewer headings get no table of contents."
 msgstr ""
 
-#: src/Admin/Settings.php:142
+#: src/Admin/Settings.php:161
 #: build/section/index.js:1
 msgid "Share buttons"
 msgstr ""
 
-#: src/Admin/Settings.php:143
+#: src/Admin/Settings.php:162
 msgid "X, LinkedIn, Facebook, WhatsApp, email and copy link. Plain links: no tracking scripts."
 msgstr ""
 
-#: src/Admin/Settings.php:148
-#: templates/parts/related.php:18
-#: templates/parts/related.php:19
+#: src/Admin/Settings.php:167
+#: templates/parts/related.php:20
+#: templates/parts/related.php:22
+#: templates/parts/related.php:24
 #: build/section/index.js:1
 msgid "Related posts"
 msgstr ""
 
-#: src/Admin/Settings.php:149
+#: src/Admin/Settings.php:168
 msgid "Recent posts from the same categories."
 msgstr ""
 
-#: src/Admin/Settings.php:154
-msgid "Number of related posts"
+#: src/Admin/Settings.php:173
+msgid "Related posts position"
 msgstr ""
 
-#: src/Admin/Settings.php:162
-msgid "Trust"
+#: src/Admin/Settings.php:176
+msgid "In the sidebar"
 msgstr ""
 
-#: src/Admin/Settings.php:163
-msgid "Site-wide details that tell readers how you work."
-msgstr ""
-
-#: src/Admin/Settings.php:167
-msgid "Editorial policy page"
-msgstr ""
-
-#: src/Admin/Settings.php:168
-msgid "Link to a page that explains how you research, write and update posts. Leave empty to hide the link."
-msgstr ""
-
-#: src/Admin/Settings.php:174
-msgid "Editorial policy link text"
-msgstr ""
-
-#: src/Admin/Settings.php:175
-msgid "How we write and review posts"
+#: src/Admin/Settings.php:177
+msgid "Full width, below the author box"
 msgstr ""
 
 #: src/Admin/Settings.php:179
-msgid "Default disclosure"
+msgid "Used by \"Replace the single post template\". If you edited that template in the Site Editor, reset it to see the full width section."
 msgstr ""
 
-#: src/Admin/Settings.php:180
-msgid "Shown on every post that has no disclosure of its own, for example an affiliate notice. Leave empty to show none."
-msgstr ""
-
-#: src/Admin/Settings.php:186
-msgid "Schema"
-msgstr ""
-
-#: src/Admin/Settings.php:187
-msgid "Structured data (JSON-LD) that tells search engines who wrote the post: BlogPosting, Person and, when the post has an FAQ, FAQPage."
+#: src/Admin/Settings.php:183
+msgid "Number of related posts"
 msgstr ""
 
 #: src/Admin/Settings.php:191
-msgid "Output schema"
+msgid "Trust"
 msgstr ""
 
-#: src/Admin/Settings.php:194
-msgid "Automatic: skip when an SEO plugin already adds schema"
-msgstr ""
-
-#: src/Admin/Settings.php:195
-msgid "Always"
+#: src/Admin/Settings.php:192
+msgid "Site-wide details that tell readers how you work."
 msgstr ""
 
 #: src/Admin/Settings.php:196
-msgid "Never"
+msgid "Editorial policy page"
 msgstr ""
 
-#: src/Admin/Settings.php:201
-msgid "Publisher"
+#: src/Admin/Settings.php:197
+msgid "Link to a page that explains how you research, write and update posts. Leave empty to hide the link."
+msgstr ""
+
+#: src/Admin/Settings.php:203
+msgid "Editorial policy link text"
 msgstr ""
 
 #: src/Admin/Settings.php:204
-msgid "A business or organisation"
+msgid "How we write and review posts"
 msgstr ""
 
-#: src/Admin/Settings.php:205
-msgid "A person"
+#: src/Admin/Settings.php:208
+msgid "Default disclosure"
 msgstr ""
 
-#: src/Admin/Settings.php:210
-msgid "Publisher name"
+#: src/Admin/Settings.php:209
+msgid "Shown on every post that has no disclosure of its own, for example an affiliate notice. Leave empty to show none."
 msgstr ""
 
-#: src/Admin/Settings.php:211
-msgid "Leave empty to use the site title. The site icon is used as the logo."
+#: src/Admin/Settings.php:214
+msgid "Disclosure details"
 msgstr ""
 
-#: src/Admin/Settings.php:217
-msgid "Advanced"
+#: src/Admin/Settings.php:215
+msgid "What the disclosure means for readers, one point per line. Shown under \"What this means for you\" when a post has a disclosure. Leave empty to hide it."
+msgstr ""
+
+#: src/Admin/Settings.php:220
+msgid "Disclosure page"
 msgstr ""
 
 #: src/Admin/Settings.php:221
+msgid "Link to a page that explains how you earn money. Leave empty to hide the link."
+msgstr ""
+
+#: src/Admin/Settings.php:228
+msgid "Schema"
+msgstr ""
+
+#: src/Admin/Settings.php:229
+msgid "Structured data (JSON-LD) that tells search engines who wrote the post: BlogPosting, Person and, when the post has an FAQ, FAQPage."
+msgstr ""
+
+#: src/Admin/Settings.php:233
+msgid "Output schema"
+msgstr ""
+
+#: src/Admin/Settings.php:236
+msgid "Automatic: skip when an SEO plugin already adds schema"
+msgstr ""
+
+#: src/Admin/Settings.php:237
+msgid "Always"
+msgstr ""
+
+#: src/Admin/Settings.php:238
+msgid "Never"
+msgstr ""
+
+#: src/Admin/Settings.php:243
+msgid "Publisher"
+msgstr ""
+
+#: src/Admin/Settings.php:246
+msgid "A business or organisation"
+msgstr ""
+
+#: src/Admin/Settings.php:247
+msgid "A person"
+msgstr ""
+
+#: src/Admin/Settings.php:252
+msgid "Publisher name"
+msgstr ""
+
+#: src/Admin/Settings.php:253
+msgid "Leave empty to use the site title. The site icon is used as the logo."
+msgstr ""
+
+#: src/Admin/Settings.php:259
+msgid "Advanced"
+msgstr ""
+
+#: src/Admin/Settings.php:263
 msgid "Delete data on uninstall"
 msgstr ""
 
-#: src/Admin/Settings.php:222
+#: src/Admin/Settings.php:264
 msgid "When the plugin is deleted, also delete its settings, the E-E-A-T details of every post and the author profile fields."
 msgstr ""
 
-#: src/Admin/Settings.php:273
-#: src/Admin/Settings.php:274
+#: src/Admin/Settings.php:330
+#: src/Admin/Settings.php:331
 msgid "HS EEAT Single Post Template"
 msgstr ""
 
-#: src/Admin/Settings.php:536
+#: src/Admin/Settings.php:593
 msgid "You can use:"
 msgstr ""
 
@@ -424,7 +484,59 @@ msgstr ""
 msgid "A two-column single post layout: title, summary and author details, disclosure, content, FAQ and author box, with a sticky table of contents, share buttons and related posts beside it."
 msgstr ""
 
-#: src/Frontend/Frontend.php:104
+#: src/Blocks/Patterns.php:46
+msgid "HS EEAT"
+msgstr ""
+
+#: src/Blocks/Patterns.php:53
+msgid "FAQ panel"
+msgstr ""
+
+#: src/Blocks/Patterns.php:61
+msgid "FAQ with schema"
+msgstr ""
+
+#: src/Blocks/Patterns.php:62
+msgid "A heading and questions that open when clicked, in one bordered panel. Adds FAQ schema."
+msgstr ""
+
+#: src/Blocks/Patterns.php:92
+msgid "What does it cost?"
+msgstr ""
+
+#: src/Blocks/Patterns.php:93
+msgid "Start with the answer itself, such as the price. Add what is included in the next sentence."
+msgstr ""
+
+#: src/Blocks/Patterns.php:96
+msgid "How long does it take?"
+msgstr ""
+
+#: src/Blocks/Patterns.php:97
+msgid "Give a clear range and say what can change it."
+msgstr ""
+
+#: src/Blocks/Patterns.php:100
+msgid "What do I need before I start?"
+msgstr ""
+
+#: src/Blocks/Patterns.php:101
+msgid "List the few things readers must have. Link to a guide if it needs more than a line or two."
+msgstr ""
+
+#: src/Blocks/Patterns.php:104
+msgid "Who can I ask if I get stuck?"
+msgstr ""
+
+#: src/Blocks/Patterns.php:105
+msgid "Name the person or page that helps, and how soon readers can expect a reply."
+msgstr ""
+
+#: src/Blocks/Patterns.php:150
+msgid "FAQ (adds schema)"
+msgstr ""
+
+#: src/Frontend/Frontend.php:102
 msgid "Link copied"
 msgstr ""
 
@@ -447,25 +559,25 @@ msgid "More posts by %s"
 msgstr ""
 
 #. translators: %s: author name, linked to their posts.
-#: templates/parts/byline.php:27
+#: templates/parts/byline.php:28
 #, php-format
 msgid "By %s"
 msgstr ""
 
 #. translators: %s: date the post was published.
-#: templates/parts/byline.php:40
+#: templates/parts/byline.php:41
 #, php-format
 msgid "Published %s"
 msgstr ""
 
 #. translators: %s: date the post was last updated.
-#: templates/parts/byline.php:50
+#: templates/parts/byline.php:51
 #, php-format
 msgid "Updated %s"
 msgstr ""
 
 #. translators: %d: reading time in minutes.
-#: templates/parts/byline.php:62
+#: templates/parts/byline.php:63
 #, php-format
 msgid "%d min read"
 msgid_plural "%d min read"
@@ -473,17 +585,25 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: name of the person who reviewed the post, with their job title.
-#: templates/parts/byline.php:83
+#: templates/parts/byline.php:85
 #, php-format
 msgid "Reviewed by %s"
 msgstr ""
 
-#: templates/parts/byline.php:92
+#: templates/parts/byline.php:94
 msgid "Editorial policy"
 msgstr ""
 
-#: templates/parts/disclosure.php:15
+#: templates/parts/disclosure.php:19
 msgid "Disclosure:"
+msgstr ""
+
+#: templates/parts/disclosure.php:22
+msgid "What this means for you"
+msgstr ""
+
+#: templates/parts/disclosure.php:31
+msgid "How we earn money"
 msgstr ""
 
 #: templates/parts/share.php:22
@@ -515,11 +635,11 @@ msgstr ""
 msgid "Copy link"
 msgstr ""
 
-#: templates/parts/toc.php:24
+#: templates/parts/toc.php:25
 msgid "On this page"
 msgstr ""
 
-#: templates/single-post.php:60
+#: templates/single-post.php:61
 msgid "Post sidebar"
 msgstr ""
 
@@ -545,6 +665,10 @@ msgstr ""
 
 #: build/section/index.js:1
 msgid "Sidebar: contents, share buttons, related posts"
+msgstr ""
+
+#: build/section/index.js:1
+msgid "Below the post, full width: related posts"
 msgstr ""
 
 #: build/section/index.js:1
