@@ -267,6 +267,29 @@
 	padding: 0;
 }
 
+/* A light line between the sections, clear of the rail on the left. */
+.eeat-pt-toc__item {
+	position: relative;
+}
+
+.eeat-pt-toc__item + .eeat-pt-toc__item::before {
+	border-top: 1px solid color-mix(in srgb, currentcolor 9%, transparent);
+	content: "";
+	inset: 0 0 auto calc(0.85rem + 2px);
+	pointer-events: none;
+	position: absolute;
+}
+
+[dir="rtl"] .eeat-pt-toc__item + .eeat-pt-toc__item::before {
+	inset: 0 calc(0.85rem + 2px) auto 0;
+}
+
+/* The highlighted section has its own edge. */
+.eeat-pt-toc__item:has(a[aria-current="true"])::before,
+.eeat-pt-toc__item:has(a[aria-current="true"]) + .eeat-pt-toc__item::before {
+	visibility: hidden;
+}
+
 .eeat-pt-toc__item a {
 	border-inline-start: 2px solid var(--eeat-pt-line);
 	color: inherit;
@@ -274,7 +297,7 @@
 	font-size: 0.9em;
 	line-height: 1.4;
 	opacity: 0.8;
-	padding: 0.35rem 0 0.35rem 0.85rem;
+	padding: 0.45rem 0 0.45rem 0.85rem;
 	text-decoration: none;
 }
 
