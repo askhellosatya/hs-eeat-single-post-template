@@ -6,8 +6,6 @@
 
 Every post shows who wrote it, why they know the topic, when it was updated and where the facts come from. Matching structured data tells search engines the same. Writers fill in a few plain fields; the plugin does the layout and the schema.
 
-[![CI](https://github.com/askhellosatya/hs-eeat-single-post-template/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/askhellosatya/hs-eeat-single-post-template/actions/workflows/ci.yml)
-
 [Plugin page on WordPress.org](https://wordpress.org/plugins/hs-eeat-single-post-template/) · [Support](https://wordpress.org/support/plugin/hs-eeat-single-post-template/) · By [Satyam Vishwakarma](https://hellosatya.com)
 
 [**Try it in your browser →**](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/askhellosatya/hs-eeat-single-post-template/main/.wordpress-org/blueprints/blueprint.json)
