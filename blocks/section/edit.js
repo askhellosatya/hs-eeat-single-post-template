@@ -48,6 +48,13 @@ const PARTS = [
 		),
 	},
 	{
+		value: 'below',
+		label: __(
+			'Below the post, full width: related posts',
+			'hs-eeat-single-post-template'
+		),
+	},
+	{
 		value: 'summary',
 		label: __( 'Summary', 'hs-eeat-single-post-template' ),
 	},

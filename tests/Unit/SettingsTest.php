@@ -75,4 +75,19 @@ class SettingsTest extends TestCase {
 			$this->assertArrayHasKey( 'type', $field, "Field '$key' needs a type." );
 		}
 	}
+
+	public function test_updated_sites_keep_their_look_and_new_sites_get_the_new_one() {
+		Functions\when( 'apply_filters' )->returnArg( 2 );
+
+		Functions\when( 'get_option' )->justReturn( array( 'accent_color' => '#123456' ) );
+		$updated = Settings::get_settings();
+		$this->assertSame( 0, $updated['theme_accent'] );
+		$this->assertSame( 'sidebar', $updated['related_position'] );
+		$this->assertSame( '#123456', $updated['accent_color'] );
+
+		Functions\when( 'get_option' )->justReturn( array() );
+		$new = Settings::get_settings();
+		$this->assertSame( 1, $new['theme_accent'] );
+		$this->assertSame( 'sidebar', $new['related_position'], 'Related posts stay in the sidebar.' );
+	}
 }

@@ -9,14 +9,20 @@
  * @var array $args {
  *     @type array     $data    Data::for_post().
  *     @type WP_Post[] $posts   Related posts.
- *     @type string    $context "sidebar" or "inline".
+ *     @type string    $context "sidebar", "inline" or "band" (full width).
  * }
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$eeat_pt_band = 'band' === $args['context'];
 ?>
 <section class="eeat-pt-related eeat-pt-related--<?php echo esc_attr( $args['context'] ); ?>" aria-label="<?php esc_attr_e( 'Related posts', 'hs-eeat-single-post-template' ); ?>">
-	<p class="eeat-pt-sidebar__title"><?php esc_html_e( 'Related posts', 'hs-eeat-single-post-template' ); ?></p>
+	<?php if ( $eeat_pt_band ) : ?>
+		<h2 class="eeat-pt-related__heading"><?php esc_html_e( 'Related posts', 'hs-eeat-single-post-template' ); ?></h2>
+	<?php else : ?>
+		<p class="eeat-pt-sidebar__title"><?php esc_html_e( 'Related posts', 'hs-eeat-single-post-template' ); ?></p>
+	<?php endif; ?>
 	<ul class="eeat-pt-related__list">
 		<?php foreach ( $args['posts'] as $eeat_pt_related ) : ?>
 			<li class="eeat-pt-related__item">
@@ -30,7 +36,7 @@ defined( 'ABSPATH' ) || exit;
 								'',
 								get_the_post_thumbnail(
 									$eeat_pt_related,
-									'thumbnail',
+									$eeat_pt_band ? 'medium_large' : 'thumbnail',
 									array(
 										'class'   => 'eeat-pt-related__image',
 										'alt'     => '',
