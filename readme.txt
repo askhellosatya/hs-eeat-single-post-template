@@ -31,16 +31,17 @@ E-E-A-T stands for **Experience, Expertise, Authoritativeness and Trust**. Googl
 
 **Trust built into the post**
 
-* **Disclosure box** for sponsorships, affiliate links or free products, per post or a default for the whole site.
+* **Disclosure box** for sponsorships, affiliate links or free products, per post or a default for the whole site, with optional points that explain what it means for readers.
 * **FAQ section** with question and answer pairs, added in the editor with one click.
+* **FAQ pattern** made of native Accordion blocks, for any post or page. The FAQ schema is read from the blocks, so you write each question once.
 * **Sources list** that links to the research and references you used.
 * **Author box** with bio, credentials, areas of expertise and social icons for LinkedIn, GitHub, X, WordPress.org, YouTube, Instagram and more.
 
 **A sidebar that keeps readers reading**
 
-* **Sticky table of contents**, built from your headings. It stays in view while readers scroll and highlights the section they are reading.
+* **Sticky table of contents**, built from your headings. It stays in view while readers scroll, highlights the section they are reading and shows a progress bar.
 * **Share buttons** for X, LinkedIn, Facebook, WhatsApp, email and copy link. They are plain links: no tracking scripts from social networks load on your pages.
-* **Related posts** from the same category, with thumbnails.
+* **Related posts** from the same category, full width below the author box or in the sidebar.
 
 On phones the layout becomes one column: the table of contents folds into an "On this page" menu at the top, and the share buttons and related posts move below the post.
 
@@ -111,7 +112,7 @@ No. They are plain links to each network's share page. Nothing loads from social
 
 = Can I change how it looks? =
 
-Pick an accent colour in the settings. For bigger changes, copy any file from the plugin's `templates/` folder to `wp-content/themes/your-theme/hs-eeat-single-post-template/` and edit the copy.
+The layout can use your theme's accent colour, or pick your own in the settings. For bigger changes, copy any file from the plugin's `templates/` folder to `wp-content/themes/your-theme/hs-eeat-single-post-template/` and edit the copy.
 
 = Can I use it on pages or custom post types? =
 

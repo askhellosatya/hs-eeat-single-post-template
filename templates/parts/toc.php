@@ -2,7 +2,8 @@
 /**
  * Table of contents, built from the post's headings.
  *
- * In the sidebar it is a sticky list; in the post column (small screens, or
+ * In the sidebar it is a sticky list with a reading progress bar, and the
+ * section being read is highlighted (assets/js/frontend.js); in the post column (small screens, or
  * "Inside the post content") it folds into a "Contents" toggle.
  *
  * Override: copy to <theme>/hs-eeat-single-post-template/parts/toc.php.
@@ -40,6 +41,7 @@ if ( 'sidebar' === $args['context'] ) :
 	<nav class="eeat-pt-toc eeat-pt-toc--sidebar" aria-label="<?php echo esc_attr( $eeat_pt_label ); ?>">
 		<p class="eeat-pt-sidebar__title"><?php echo esc_html( $eeat_pt_title ); ?></p>
 		<?php echo wp_kses( $eeat_pt_list, Api::allowed_html() ); ?>
+		<div class="eeat-pt-toc__progress" aria-hidden="true"><span></span></div>
 	</nav>
 <?php else : ?>
 	<nav class="eeat-pt-toc eeat-pt-toc--inline" aria-label="<?php echo esc_attr( $eeat_pt_label ); ?>">

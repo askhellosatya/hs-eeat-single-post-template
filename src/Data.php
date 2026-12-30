@@ -127,9 +127,16 @@ class Data extends Api {
 			'disclosure'   => $disclosure,
 			'faq'          => self::faq( $post->ID ),
 			'sources'      => self::sources( (string) get_post_meta( $post->ID, self::META_SOURCES, true ) ),
+			'points'       => self::lines( (string) self::get_setting( 'disclosure_details', '' ) ),
+			'points_url'   => (string) self::get_setting( 'disclosure_url', '' ),
 			'policy_url'   => (string) self::get_setting( 'editorial_url', '' ),
 			'policy_label' => (string) self::get_setting( 'editorial_label', '' ),
 		);
+
+		// Written in the post itself with the FAQ and sources patterns: already on
+		// the page, so these are for the schema only.
+		$data['content_faq']     = self::content_faq( $post->post_content );
+		$data['content_sources'] = $data['sources'] ? array() : self::content_sources( $post->post_content );
 
 		/**
 		 * Filters the E-E-A-T data of a post before it is shown or put in the schema.
@@ -178,6 +185,9 @@ class Data extends Api {
 		if ( preg_match_all( '#<h([2-6])(\s[^>]*)?>(.*?)</h\1>#is', (string) $post->post_content, $matches, PREG_SET_ORDER ) ) {
 			foreach ( $matches as $match ) {
 				$id = self::heading_id( $match[2], $match[3], $used );
+				if ( false !== strpos( $match[2], 'wp-block-accordion-heading' ) ) {
+					continue; // A question in an accordion, not a section of the post.
+				}
 				if ( (int) $match[1] > $max || '' === $id ) {
 					continue;
 				}
@@ -375,6 +385,182 @@ class Data extends Api {
 			}
 		}
 		return $faq;
+	}
+
+	/**
+	 * FAQ written in the post with native blocks:
+	 *
+	 * - Accordion or Details blocks inside a Group with the class
+	 *   Patterns::FAQ_CLASS (the plugin's own FAQ patterns);
+	 * - Group blocks named "Question" that hold a heading and the answer (the
+	 *   pattern from the WordPress.org Pattern Directory).
+	 *
+	 * Other accordions are left alone: not every accordion is an FAQ.
+	 *
+	 * @param string $content Post content.
+	 * @return array<int, array{q: string, a: string}>
+	 */
+	public static function content_faq( $content ) {
+		if ( false === strpos( $content, '"Question"' ) && false === strpos( $content, Blocks\Patterns::FAQ_CLASS ) ) {
+			return array();
+		}
+		$faq = array();
+		self::collect_faq( parse_blocks( $content ), false, $faq );
+		return array_values( array_column( $faq, null, 'q' ) ); // Each question once.
+	}
+
+	/**
+	 * Add the questions found in some blocks, and in the blocks inside them.
+	 *
+	 * @param array<int, array<string, mixed>>        $blocks Parsed blocks.
+	 * @param bool                                    $marked Whether they are inside a Group with the FAQ class.
+	 * @param array<int, array{q: string, a: string}> $faq    Questions so far (updated).
+	 * @return void
+	 */
+	private static function collect_faq( array $blocks, $marked, array &$faq ) {
+		foreach ( $blocks as $block ) {
+			$name     = (string) $block['blockName'];
+			$question = '';
+			$answer   = null;
+
+			if ( 'core/group' === $name && isset( $block['attrs']['metadata']['name'] ) && 'Question' === $block['attrs']['metadata']['name'] ) {
+				$answer = array();
+				foreach ( $block['innerBlocks'] as $inner ) {
+					if ( '' === $question && 'core/heading' === $inner['blockName'] ) {
+						$question = self::block_text( $inner );
+					} else {
+						$answer[] = $inner;
+					}
+				}
+			} elseif ( $marked && 'core/accordion-item' === $name ) {
+				$answer = array();
+				foreach ( $block['innerBlocks'] as $inner ) {
+					if ( 'core/accordion-heading' === $inner['blockName'] ) {
+						// Without the "+" icon.
+						$html     = (string) preg_replace( '#<span[^>]*__toggle-icon[^>]*>.*?</span>#s', '', $inner['innerHTML'] );
+						$question = self::plain_text( $html );
+					} elseif ( 'core/accordion-panel' === $inner['blockName'] ) {
+						$answer = $inner['innerBlocks'];
+					}
+				}
+			} elseif ( $marked && 'core/details' === $name ) {
+				$answer = $block['innerBlocks'];
+				if ( preg_match( '#<summary[^>]*>(.*?)</summary>#s', $block['innerHTML'], $summary ) ) {
+					$question = self::plain_text( $summary[1] );
+				}
+			}
+
+			if ( null !== $answer ) {
+				$answer = implode( "\n", array_filter( array_map( array( __CLASS__, 'block_text' ), $answer ) ) );
+				if ( '' !== $question && '' !== $answer ) {
+					$faq[] = array(
+						'q' => $question,
+						'a' => $answer,
+					);
+				}
+				continue;
+			}
+
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				$classes = isset( $block['attrs']['className'] ) ? explode( ' ', (string) $block['attrs']['className'] ) : array();
+				self::collect_faq( $block['innerBlocks'], $marked || in_array( Blocks\Patterns::FAQ_CLASS, $classes, true ), $faq );
+			}
+		}
+	}
+
+	/**
+	 * The text of a parsed block, inner blocks included.
+	 *
+	 * @param array<string, mixed> $block Parsed block.
+	 * @return string
+	 */
+	private static function block_text( array $block ) {
+		return self::plain_text( serialize_block( $block ) );
+	}
+
+	/**
+	 * HTML as plain text, for the schema.
+	 *
+	 * @param string $html HTML.
+	 * @return string
+	 */
+	private static function plain_text( $html ) {
+		$text = html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' );
+		return trim( (string) preg_replace( '/\s*\R\s*/', "\n", $text ) );
+	}
+
+	/**
+	 * Sources written in the post with the same pattern: the links of the list
+	 * that follows the heading with the anchor "sources".
+	 *
+	 * @param string $content Post content.
+	 * @return array<int, array{title: string, url: string}>
+	 */
+	public static function content_sources( $content ) {
+		if ( false === strpos( $content, 'id="sources"' ) ) {
+			return array();
+		}
+		$sources = array();
+		$in_list = false;
+		self::walk_blocks(
+			parse_blocks( $content ),
+			static function ( $block ) use ( &$sources, &$in_list ) {
+				if ( 'core/heading' === $block['blockName'] ) {
+					$in_list = false !== strpos( $block['innerHTML'], 'id="sources"' );
+					return;
+				}
+				if ( ! $in_list || 'core/list' !== $block['blockName'] ) {
+					return;
+				}
+				$in_list = false;
+				if ( preg_match_all( '#<a\s[^>]*href=(["\'])(.*?)\1[^>]*>(.*?)</a>#is', serialize_block( $block ), $links, PREG_SET_ORDER ) ) {
+					foreach ( $links as $link ) {
+						$url = self::clean_url( html_entity_decode( $link[2], ENT_QUOTES ) );
+						if ( '' !== $url ) {
+							$title     = trim( wp_strip_all_tags( $link[3] ) );
+							$sources[] = array(
+								'title' => '' !== $title ? $title : self::url_label( $url ),
+								'url'   => $url,
+							);
+						}
+					}
+				}
+			}
+		);
+		return $sources;
+	}
+
+	/**
+	 * Call a function for every block, in page order, inner blocks included.
+	 *
+	 * @param array<int, array<string, mixed>> $blocks   Parsed blocks.
+	 * @param callable                         $callback Receives one parsed block.
+	 * @return void
+	 */
+	private static function walk_blocks( array $blocks, callable $callback ) {
+		foreach ( $blocks as $block ) {
+			$callback( $block );
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				self::walk_blocks( $block['innerBlocks'], $callback );
+			}
+		}
+	}
+
+	/**
+	 * The lines of a text box, trimmed, empty ones left out.
+	 *
+	 * @param string $text Saved text.
+	 * @return string[]
+	 */
+	public static function lines( $text ) {
+		$lines = array();
+		foreach ( (array) preg_split( '/\R/', $text ) as $line ) {
+			$line = trim( (string) $line );
+			if ( '' !== $line ) {
+				$lines[] = $line;
+			}
+		}
+		return $lines;
 	}
 
 	/**

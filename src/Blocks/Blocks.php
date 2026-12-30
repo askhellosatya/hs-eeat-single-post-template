@@ -72,7 +72,7 @@ class Blocks extends Api {
 			'hs-eeat-single-post-template//' . self::TEMPLATE,
 			array(
 				'title'       => __( 'Single post with E-E-A-T', 'hs-eeat-single-post-template' ),
-				'description' => __( 'A two-column single post layout: title, summary and author details, disclosure, content, FAQ and author box, with a sticky table of contents, share buttons and related posts beside it.', 'hs-eeat-single-post-template' ),
+				'description' => __( 'A two-column single post layout: title, summary and author details, disclosure, content, FAQ and author box, with a sticky table of contents and share buttons beside it and related posts below.', 'hs-eeat-single-post-template' ),
 				'content'     => self::template_content(),
 				'post_types'  => Data::post_types(),
 			)
@@ -104,8 +104,10 @@ class Blocks extends Api {
 			array(
 				'<!-- wp:template-part {"slug":"header","tagName":"header"} /-->',
 				'',
-				'<!-- wp:group {"tagName":"main","className":"eeat-pt-single eeat-pt-layout","layout":{"type":"default"}} -->',
-				'<main class="wp-block-group eeat-pt-single eeat-pt-layout">',
+				'<!-- wp:group {"tagName":"main","className":"eeat-pt-single","layout":{"type":"default"}} -->',
+				'<main class="wp-block-group eeat-pt-single">',
+				'<!-- wp:group {"className":"eeat-pt-layout","layout":{"type":"default"}} -->',
+				'<div class="wp-block-group eeat-pt-layout">',
 				'<!-- wp:group {"className":"eeat-pt-main","layout":{"type":"default"}} -->',
 				'<div class="wp-block-group eeat-pt-main">',
 				'<!-- wp:hs-eeat-single-post-template/section {"part":"header"} /-->',
@@ -123,6 +125,10 @@ class Blocks extends Api {
 				'<!-- wp:hs-eeat-single-post-template/section {"part":"sidebar"} /-->',
 				'</aside>',
 				'<!-- /wp:group -->',
+				'</div>',
+				'<!-- /wp:group -->',
+				'',
+				'<!-- wp:hs-eeat-single-post-template/section {"part":"below"} /-->',
 				'',
 				'<!-- wp:group {"className":"eeat-pt-comments","layout":{"type":"default"}} -->',
 				'<div class="wp-block-group eeat-pt-comments">',

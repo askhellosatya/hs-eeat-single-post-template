@@ -1,6 +1,7 @@
 <?php
 /**
- * Byline: author, job title, dates, reading time, reviewer and editorial policy.
+ * Byline: author, job title, dates and reading time on one side, the reviewer
+ * and editorial policy on the other.
  *
  * Override: copy to <theme>/hs-eeat-single-post-template/parts/byline.php.
  *
@@ -67,31 +68,31 @@ $eeat_pt_format = get_option( 'date_format' );
 				</span>
 			<?php endif; ?>
 		</p>
-		<?php if ( ! empty( $eeat_pt_data['reviewer'] ) || '' !== $eeat_pt_data['policy_url'] ) : ?>
-			<p class="eeat-pt-byline__trust">
-				<?php if ( ! empty( $eeat_pt_data['reviewer'] ) ) : ?>
-					<span class="eeat-pt-byline__review">
-						<?php
-						$eeat_pt_reviewer = $eeat_pt_data['reviewer'];
-						$eeat_pt_name     = '<a href="' . esc_url( $eeat_pt_reviewer['archive_url'] ) . '">' . esc_html( $eeat_pt_reviewer['name'] ) . '</a>';
-						if ( '' !== $eeat_pt_reviewer['job_title'] ) {
-							$eeat_pt_name .= ', ' . esc_html( $eeat_pt_reviewer['job_title'] );
-						}
-						echo wp_kses(
-							sprintf(
-								/* translators: %s: name of the person who reviewed the post, with their job title. */
-								__( 'Reviewed by %s', 'hs-eeat-single-post-template' ),
-								$eeat_pt_name
-							),
-							array( 'a' => array( 'href' => true ) )
-						);
-						?>
-					</span>
-				<?php endif; ?>
-				<?php if ( '' !== $eeat_pt_data['policy_url'] ) : ?>
-					<a class="eeat-pt-byline__policy" href="<?php echo esc_url( $eeat_pt_data['policy_url'] ); ?>"><?php echo esc_html( '' !== $eeat_pt_data['policy_label'] ? $eeat_pt_data['policy_label'] : __( 'Editorial policy', 'hs-eeat-single-post-template' ) ); ?></a>
-				<?php endif; ?>
-			</p>
-		<?php endif; ?>
 	</div>
+	<?php if ( ! empty( $eeat_pt_data['reviewer'] ) || '' !== $eeat_pt_data['policy_url'] ) : ?>
+		<div class="eeat-pt-byline__trust">
+			<?php if ( ! empty( $eeat_pt_data['reviewer'] ) ) : ?>
+				<span class="eeat-pt-byline__review">
+					<?php
+					$eeat_pt_reviewer = $eeat_pt_data['reviewer'];
+					$eeat_pt_name     = '<a href="' . esc_url( $eeat_pt_reviewer['archive_url'] ) . '">' . esc_html( $eeat_pt_reviewer['name'] ) . '</a>';
+					if ( '' !== $eeat_pt_reviewer['job_title'] ) {
+						$eeat_pt_name .= ', ' . esc_html( $eeat_pt_reviewer['job_title'] );
+					}
+					echo wp_kses(
+						sprintf(
+							/* translators: %s: name of the person who reviewed the post, with their job title. */
+							__( 'Reviewed by %s', 'hs-eeat-single-post-template' ),
+							$eeat_pt_name
+						),
+						array( 'a' => array( 'href' => true ) )
+					);
+					?>
+				</span>
+			<?php endif; ?>
+			<?php if ( '' !== $eeat_pt_data['policy_url'] ) : ?>
+				<a class="eeat-pt-byline__policy" href="<?php echo esc_url( $eeat_pt_data['policy_url'] ); ?>"><?php echo esc_html( '' !== $eeat_pt_data['policy_label'] ? $eeat_pt_data['policy_label'] : __( 'Editorial policy', 'hs-eeat-single-post-template' ) ); ?></a>
+			<?php endif; ?>
+		</div>
+	<?php endif; ?>
 </div>

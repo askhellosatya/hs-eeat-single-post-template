@@ -46,28 +46,89 @@ class Schema extends Api {
 	}
 
 	/**
-	 * Print the JSON-LD on single posts that use the layout.
+	 * Print the JSON-LD: the whole graph on single posts that use the layout.
+	 *
+	 * Elsewhere (pages, or when an SEO plugin prints the article's schema), only
+	 * the FAQPage of an FAQ written with the plugin's patterns, as nothing else
+	 * describes it.
 	 *
 	 * @return void
 	 */
 	public function output() {
 		$mode = (string) self::get_setting( 'schema', 'auto' );
-		if ( 'off' === $mode || ( 'auto' === $mode && self::seo_plugin_active() ) ) {
-			return;
-		}
-		if ( ! is_singular() || ! Data::is_enabled( get_queried_object_id() ) ) {
-			return;
-		}
-
-		$data = Data::for_post( get_queried_object_id() );
-		if ( ! $data ) {
+		$post = get_queried_object();
+		if ( 'off' === $mode || ! is_singular() || ! $post instanceof \WP_Post || post_password_required( $post ) ) {
 			return;
 		}
 
-		$json = wp_json_encode( self::graph( $data ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG );
+		if ( Data::is_enabled( $post ) && ! ( 'auto' === $mode && self::seo_plugin_active() ) ) {
+			$data = Data::for_post( $post );
+			if ( $data ) {
+				self::print_json( self::graph( $data ) );
+			}
+			return;
+		}
+
+		$faq = self::has_other_faq( $post ) ? array() : Data::content_faq( $post->post_content );
+		if ( $faq ) {
+			self::print_json( array_merge( array( '@context' => 'https://schema.org' ), self::faq_page( (string) get_permalink( $post ), $faq ) ) );
+		}
+	}
+
+	/**
+	 * Print one JSON-LD script.
+	 *
+	 * @param array<string, mixed> $schema Schema.
+	 * @return void
+	 */
+	private static function print_json( array $schema ) {
+		$json = wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG );
 		if ( $json ) {
 			wp_print_inline_script_tag( $json, array( 'type' => 'application/ld+json' ) );
 		}
+	}
+
+	/**
+	 * Whether the post has the FAQ block of an SEO plugin, which adds its own FAQPage.
+	 *
+	 * @param \WP_Post $post Post.
+	 * @return bool
+	 */
+	private static function has_other_faq( $post ) {
+		foreach ( array( 'rank-math/faq-block', 'yoast/faq-block', 'aioseo/faq', 'wpseopress/faq-block', 'wpseopress/faq-block-v2' ) as $block ) {
+			if ( has_block( $block, $post ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * An FAQPage node.
+	 *
+	 * @param string                                  $url Link of the page.
+	 * @param array<int, array{q: string, a: string}> $faq Questions and answers.
+	 * @return array<string, mixed>
+	 */
+	public static function faq_page( $url, array $faq ) {
+		return array(
+			'@type'      => 'FAQPage',
+			'@id'        => $url . '#faq',
+			'isPartOf'   => array( '@id' => $url ),
+			'mainEntity' => array_map(
+				static function ( $row ) {
+					return array(
+						'@type'          => 'Question',
+						'name'           => $row['q'],
+						'acceptedAnswer' => array(
+							'@type' => 'Answer',
+							'text'  => wp_strip_all_tags( $row['a'] ),
+						),
+					);
+				},
+				$faq
+			),
+		);
 	}
 
 	/**
@@ -80,6 +141,13 @@ class Schema extends Api {
 		$url       = (string) $data['url'];
 		$publisher = self::publisher();
 		$graph     = array();
+
+		// The details box, and what the writer put in the post with the patterns.
+		$faq     = array_merge(
+			! empty( $data['faq'] ) ? $data['faq'] : array(),
+			! empty( $data['content_faq'] ) ? $data['content_faq'] : array()
+		);
+		$sources = ! empty( $data['sources'] ) ? $data['sources'] : ( isset( $data['content_sources'] ) ? $data['content_sources'] : array() );
 
 		$page = array(
 			'@type' => 'WebPage',
@@ -103,7 +171,7 @@ class Schema extends Api {
 		if ( '' !== $data['image'] ) {
 			$article['image'] = $data['image'];
 		}
-		if ( ! empty( $data['sources'] ) ) {
+		if ( $sources ) {
 			$article['citation'] = array_map(
 				static function ( $source ) {
 					return array(
@@ -112,7 +180,7 @@ class Schema extends Api {
 						'url'   => $source['url'],
 					);
 				},
-				$data['sources']
+				$sources
 			);
 		}
 
@@ -131,25 +199,8 @@ class Schema extends Api {
 
 		array_unshift( $graph, $page, $article, $publisher );
 
-		if ( ! empty( $data['faq'] ) ) {
-			$graph[] = array(
-				'@type'      => 'FAQPage',
-				'@id'        => $url . '#faq',
-				'isPartOf'   => array( '@id' => $url ),
-				'mainEntity' => array_map(
-					static function ( $row ) {
-						return array(
-							'@type'          => 'Question',
-							'name'           => $row['q'],
-							'acceptedAnswer' => array(
-								'@type' => 'Answer',
-								'text'  => wp_strip_all_tags( $row['a'] ),
-							),
-						);
-					},
-					$data['faq']
-				),
-			);
+		if ( $faq ) {
+			$graph[] = self::faq_page( $url, $faq );
 		}
 
 		$schema = array(

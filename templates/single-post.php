@@ -4,9 +4,9 @@
  * (Placement: Replace the single post template).
  *
  * Left: header (title, summary, author and dates, featured image), disclosure,
- * content, FAQ, sources, author box and comments. Right: a sticky table of
- * contents, share buttons and related posts. Uses the theme's header and
- * footer. Block themes use the block template from src/Blocks/Blocks.php.
+ * content, FAQ, sources and author box. Right: a sticky table of contents and
+ * share buttons. Below, in full width: related posts, then comments. Uses the
+ * theme's header and footer. Block themes use the block template from src/Blocks/Blocks.php.
  *
  * Override: copy to <theme>/hs-eeat-single-post-template/single-post.php.
  *
@@ -20,13 +20,14 @@ defined( 'ABSPATH' ) || exit;
 
 get_header();
 ?>
-<main id="primary" class="eeat-pt-single eeat-pt-layout">
+<main id="primary" class="eeat-pt-single">
 	<?php
 	while ( have_posts() ) :
 		the_post();
 		$eeat_pt_post_id = get_the_ID();
 		$eeat_pt_sidebar = Frontend::render_group( 'sidebar', $eeat_pt_post_id );
 		?>
+		<div class="eeat-pt-layout">
 		<div class="eeat-pt-main">
 			<article id="post-<?php the_ID(); ?>" <?php post_class( 'eeat-pt-article' ); ?>>
 				<?php
@@ -61,6 +62,9 @@ get_header();
 				<?php echo wp_kses( $eeat_pt_sidebar, Api::allowed_html() ); ?>
 			</aside>
 		<?php endif; ?>
+		</div>
+
+		<?php echo wp_kses( Frontend::render_group( 'below', $eeat_pt_post_id ), Api::allowed_html() ); ?>
 
 		<div class="eeat-pt-comments">
 			<?php

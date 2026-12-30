@@ -65,6 +65,7 @@ final class Plugin {
 		$parts = array(
 			Installer::class,
 			Blocks\Blocks::class,
+			Blocks\Patterns::class,
 			Frontend\Frontend::class,
 			Frontend\Schema::class,
 		);

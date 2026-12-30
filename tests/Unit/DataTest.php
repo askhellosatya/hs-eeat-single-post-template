@@ -88,4 +88,131 @@ class DataTest extends TestCase {
 
 		$this->assertSame( array(), Data::faq( 1 ) );
 	}
+
+	/**
+	 * A parsed block, as parse_blocks() returns it.
+	 *
+	 * @param string $name  Block name.
+	 * @param string $html  Inner HTML.
+	 * @param array  $attrs Attributes.
+	 * @param array  $inner Inner blocks.
+	 * @return array
+	 */
+	private static function block( $name, $html, array $attrs = array(), array $inner = array() ) {
+		return array(
+			'blockName'   => $name,
+			'attrs'       => $attrs,
+			'innerHTML'   => $html,
+			'innerBlocks' => $inner,
+		);
+	}
+
+	private function stub_blocks( array $blocks ) {
+		Functions\when( 'parse_blocks' )->justReturn( $blocks );
+		Functions\when( 'serialize_block' )->alias(
+			static function ( $block ) {
+				return $block['innerHTML'];
+			}
+		);
+		Functions\when( 'wp_strip_all_tags' )->alias( 'strip_tags' );
+		Functions\when( 'esc_url_raw' )->returnArg();
+	}
+
+	public function test_faq_written_with_the_pattern_is_found() {
+		$named = array( 'metadata' => array( 'name' => 'Question' ) );
+		$this->stub_blocks(
+			array(
+				self::block(
+					'core/columns',
+					'',
+					array(),
+					array(
+						self::block(
+							'core/group',
+							'',
+							$named,
+							array(
+								self::block( 'core/heading', '<h3>How long does it take?</h3>' ),
+								self::block( 'core/paragraph', '<p>Half a day.</p>' ),
+								self::block( 'core/paragraph', '<p>Sometimes more.</p>' ),
+							)
+						),
+						self::block( 'core/group', '', $named, array( self::block( 'core/heading', '<h3>No answer</h3>' ) ) ),
+					)
+				),
+			)
+		);
+
+		$this->assertSame(
+			array(
+				array(
+					'q' => 'How long does it take?',
+					'a' => "Half a day.\nSometimes more.",
+				),
+			),
+			Data::content_faq( '"Question"' )
+		);
+		$this->assertSame( array(), Data::content_faq( '<p>No pattern here.</p>' ) );
+	}
+
+	public function test_sources_written_with_the_pattern_drop_placeholder_links() {
+		$this->stub_blocks(
+			array(
+				self::block( 'core/list', '<ul><li><a href="https://example.org/other">Other list</a></li></ul>' ),
+				self::block( 'core/heading', '<h2 id="sources">Sources</h2>' ),
+				self::block( 'core/list', '<ol><li><a href="https://example.org/guide?a=1&amp;b=2">Guide</a>, 2026</li><li><a href="#">Placeholder</a></li></ol>' ),
+			)
+		);
+
+		$this->assertSame(
+			array(
+				array(
+					'title' => 'Guide',
+					'url'   => 'https://example.org/guide?a=1&b=2',
+				),
+			),
+			Data::content_sources( 'id="sources"' )
+		);
+	}
+
+	public function test_faq_in_native_accordion_and_details_blocks_is_found() {
+		$toggle    = '<h3><button><span class="wp-block-accordion-heading__toggle-title">Salt &amp; pepper?</span><span class="wp-block-accordion-heading__toggle-icon" aria-hidden="true">+</span></button></h3>';
+		$accordion = self::block(
+			'core/accordion',
+			'',
+			array(),
+			array(
+				self::block(
+					'core/accordion-item',
+					'',
+					array(),
+					array(
+						self::block( 'core/accordion-heading', $toggle ),
+						self::block( 'core/accordion-panel', '', array(), array( self::block( 'core/paragraph', '<p>Both.</p>' ) ) ),
+					)
+				),
+			)
+		);
+		$details   = self::block( 'core/details', '<details><summary>Is it free?</summary></details>', array(), array( self::block( 'core/paragraph', '<p>Yes.</p>' ) ) );
+		$this->stub_blocks(
+			array(
+				$accordion, // Not in an FAQ group: left alone.
+				self::block( 'core/group', '', array( 'className' => 'eeat-pt-faqs' ), array( $accordion, $details ) ),
+			)
+		);
+
+		$this->assertSame(
+			array(
+				array(
+					'q' => 'Salt & pepper?',
+					'a' => 'Both.',
+				),
+				array(
+					'q' => 'Is it free?',
+					'a' => 'Yes.',
+				),
+			),
+			Data::content_faq( 'eeat-pt-faqs' )
+		);
+	}
 }

@@ -8,7 +8,8 @@
  *
  * Field keys: type, label, default, and optionally description, options
  * (select/radio), min/max/step (number), placeholder, vars (placeholders
- * shown under email fields).
+ * shown under email fields), upgrade (value for a site that saved its settings
+ * before the field existed, so an update doesn't change how its posts look).
  *
  * Types: text, textarea, editor, number, checkbox, select, radio, email,
  * url, color, time, password.
@@ -60,7 +61,7 @@ class Settings extends Api {
 							'auto'     => __( 'Inside the post content (keeps the theme\'s layout)', 'hs-eeat-single-post-template' ),
 							'manual'   => __( 'Only where I add the E-E-A-T section block', 'hs-eeat-single-post-template' ),
 						),
-						'description' => __( 'Replace the single post template uses the plugin\'s two-column layout: the post on the left, and a sticky table of contents, share buttons and related posts on the right. Inside the post content keeps your theme\'s layout and adds the parts before and after the text.', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Replace the single post template uses the plugin\'s two-column layout: the post on the left, and a sticky table of contents and share buttons on the right, and related posts below. Inside the post content keeps your theme\'s layout and adds the parts before and after the text.', 'hs-eeat-single-post-template' ),
 					),
 					'image_position'    => array(
 						'type'        => 'select',
@@ -103,6 +104,24 @@ class Settings extends Api {
 						'description' => __( 'Show the author\'s bio, expertise and social icons after the post.', 'hs-eeat-single-post-template' ),
 						'default'     => 1,
 					),
+					'faq_style'         => array(
+						'type'        => 'select',
+						'label'       => __( 'FAQ style', 'hs-eeat-single-post-template' ),
+						'default'     => 'accordion',
+						'upgrade'     => 'list',
+						'options'     => array(
+							'accordion' => __( 'Questions that open when clicked', 'hs-eeat-single-post-template' ),
+							'list'      => __( 'Questions with their answers showing', 'hs-eeat-single-post-template' ),
+						),
+						'description' => __( 'For the FAQ in the E-E-A-T details box. To place an FAQ anywhere in a post or page, insert the FAQ pattern in the editor.', 'hs-eeat-single-post-template' ),
+					),
+					'theme_accent'      => array(
+						'type'        => 'checkbox',
+						'label'       => __( 'Theme colour', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Use the theme\'s own accent colour when it has one. The colour below is used otherwise.', 'hs-eeat-single-post-template' ),
+						'default'     => 1,
+						'upgrade'     => 0,
+					),
 					'accent_color'      => array(
 						'type'    => 'color',
 						'label'   => __( 'Accent colour', 'hs-eeat-single-post-template' ),
@@ -114,13 +133,13 @@ class Settings extends Api {
 				'title'       => __( 'Sidebar', 'hs-eeat-single-post-template' ),
 				'description' => __( 'The right-hand column of the single post template. On small screens the table of contents moves to the top of the post and the rest below it. With "Inside the post content", these show before and after the text instead.', 'hs-eeat-single-post-template' ),
 				'fields'      => array(
-					'show_toc'      => array(
+					'show_toc'         => array(
 						'type'        => 'checkbox',
 						'label'       => __( 'Table of contents', 'hs-eeat-single-post-template' ),
-						'description' => __( 'Built from the headings in the post. It stays in view while readers scroll.', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Built from the headings in the post. It stays in view while readers scroll, highlights the section being read and shows reading progress.', 'hs-eeat-single-post-template' ),
 						'default'     => 1,
 					),
-					'toc_levels'    => array(
+					'toc_levels'       => array(
 						'type'    => 'select',
 						'label'   => __( 'Headings in the table of contents', 'hs-eeat-single-post-template' ),
 						'default' => '3',
@@ -129,7 +148,7 @@ class Settings extends Api {
 							'3' => __( 'Main headings and subheadings (H2 and H3)', 'hs-eeat-single-post-template' ),
 						),
 					),
-					'toc_min'       => array(
+					'toc_min'          => array(
 						'type'        => 'number',
 						'label'       => __( 'Minimum headings', 'hs-eeat-single-post-template' ),
 						'description' => __( 'Posts with fewer headings get no table of contents.', 'hs-eeat-single-post-template' ),
@@ -137,19 +156,30 @@ class Settings extends Api {
 						'min'         => 1,
 						'max'         => 10,
 					),
-					'show_share'    => array(
+					'show_share'       => array(
 						'type'        => 'checkbox',
 						'label'       => __( 'Share buttons', 'hs-eeat-single-post-template' ),
 						'description' => __( 'X, LinkedIn, Facebook, WhatsApp, email and copy link. Plain links: no tracking scripts.', 'hs-eeat-single-post-template' ),
 						'default'     => 1,
 					),
-					'show_related'  => array(
+					'show_related'     => array(
 						'type'        => 'checkbox',
 						'label'       => __( 'Related posts', 'hs-eeat-single-post-template' ),
 						'description' => __( 'Recent posts from the same categories.', 'hs-eeat-single-post-template' ),
 						'default'     => 1,
 					),
-					'related_count' => array(
+					'related_position' => array(
+						'type'        => 'select',
+						'label'       => __( 'Related posts position', 'hs-eeat-single-post-template' ),
+						'default'     => 'below',
+						'upgrade'     => 'sidebar',
+						'options'     => array(
+							'below'   => __( 'Full width, below the author box', 'hs-eeat-single-post-template' ),
+							'sidebar' => __( 'In the sidebar', 'hs-eeat-single-post-template' ),
+						),
+						'description' => __( 'Used by "Replace the single post template". If you edited that template in the Site Editor, reset it to see the full width section.', 'hs-eeat-single-post-template' ),
+					),
+					'related_count'    => array(
 						'type'    => 'number',
 						'label'   => __( 'Number of related posts', 'hs-eeat-single-post-template' ),
 						'default' => 3,
@@ -179,6 +209,19 @@ class Settings extends Api {
 						'label'       => __( 'Default disclosure', 'hs-eeat-single-post-template' ),
 						'description' => __( 'Shown on every post that has no disclosure of its own, for example an affiliate notice. Leave empty to show none.', 'hs-eeat-single-post-template' ),
 						'default'     => '',
+					),
+					'disclosure_details' => array(
+						'type'        => 'textarea',
+						'label'       => __( 'Disclosure details', 'hs-eeat-single-post-template' ),
+						'description' => __( 'What the disclosure means for readers, one point per line. Shown under "What this means for you" when a post has a disclosure. Leave empty to hide it.', 'hs-eeat-single-post-template' ),
+						'default'     => '',
+					),
+					'disclosure_url'     => array(
+						'type'        => 'url',
+						'label'       => __( 'Disclosure page', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Link to a page that explains how you earn money. Leave empty to hide the link.', 'hs-eeat-single-post-template' ),
+						'default'     => '',
+						'placeholder' => 'https://',
 					),
 				),
 			),
@@ -261,6 +304,21 @@ class Settings extends Api {
 			},
 			self::flat_fields()
 		);
+	}
+
+	/**
+	 * Values for fields that are missing from settings saved by an older version.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function upgrade_values() {
+		$values = array();
+		foreach ( self::flat_fields() as $key => $field ) {
+			if ( array_key_exists( 'upgrade', $field ) ) {
+				$values[ $key ] = $field['upgrade'];
+			}
+		}
+		return $values;
 	}
 
 	/**

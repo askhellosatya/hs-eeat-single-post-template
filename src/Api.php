@@ -40,7 +40,10 @@ class Api {
 	 */
 	public static function get_settings() {
 		$saved = get_option( self::OPTION, array() );
-		return array_merge( Admin\Settings::defaults(), is_array( $saved ) ? $saved : array() );
+		if ( ! is_array( $saved ) || ! $saved ) {
+			return Admin\Settings::defaults();
+		}
+		return array_merge( Admin\Settings::defaults(), Admin\Settings::upgrade_values(), $saved );
 	}
 
 	/**

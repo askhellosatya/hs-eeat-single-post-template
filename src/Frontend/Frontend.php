@@ -47,12 +47,14 @@ class Frontend extends Api {
 	 * - top / bottom:  before and after the content (placement "auto").
 	 * - after-content: after the content in the two-column template.
 	 * - sidebar:       the right-hand column of the two-column template.
+	 * - below:         full width, under the two columns.
 	 */
 	const GROUPS = array(
 		'top'           => array( 'summary', 'byline', 'toc', 'disclosure' ),
 		'bottom'        => array( 'faq', 'sources', 'author', 'share', 'related' ),
 		'after-content' => array( 'faq', 'sources', 'author' ),
 		'sidebar'       => array( 'toc', 'share', 'related' ),
+		'below'         => array( 'related' ),
 		'all'           => array( 'summary', 'byline', 'toc', 'disclosure', 'faq', 'sources', 'author', 'share', 'related' ),
 	);
 
@@ -66,6 +68,7 @@ class Frontend extends Api {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'register_assets' ), 5 ); // Before blocks register, as block.json uses the handle.
+		add_action( 'enqueue_block_assets', array( $this, 'add_accent' ), 1 ); // Front end and editor.
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		add_filter( 'the_content', array( $this, 'add_heading_ids' ), 12 );
 		add_filter( 'the_content', array( $this, 'add_to_content' ), 20 ); // After blocks, wpautop and shortcodes.
@@ -81,11 +84,6 @@ class Frontend extends Api {
 	 */
 	public function register_assets() {
 		wp_register_style( self::HANDLE, self::asset_url( 'assets/css/frontend.css' ), array(), self::asset_version( 'assets/css/frontend.css' ) );
-
-		$accent = sanitize_hex_color( (string) self::get_setting( 'accent_color' ) );
-		if ( $accent ) {
-			wp_add_inline_style( self::HANDLE, ':root{--eeat-pt-accent:' . $accent . ';}' );
-		}
 
 		wp_register_script(
 			self::HANDLE,
@@ -104,6 +102,92 @@ class Frontend extends Api {
 				'copied' => __( 'Link copied', 'hs-eeat-single-post-template' ),
 			)
 		);
+	}
+
+	/**
+	 * Print the accent colour as CSS variables: the theme's own, or the setting.
+	 *
+	 * --eeat-pt-accent is for lines and bars. Text in the accent colour uses
+	 * --eeat-pt-accent-text, which is mixed with the text colour when the accent
+	 * alone would be hard to read (for example a pale yellow).
+	 *
+	 * @return void
+	 */
+	public function add_accent() {
+		$accent = sanitize_hex_color( (string) self::get_setting( 'accent_color' ) );
+		$accent = $accent ? $accent : '#1d4ed8';
+		$value  = $accent;
+		$page   = '#ffffff';
+
+		if ( self::get_setting( 'theme_accent', 0 ) ) {
+			$palette = self::theme_palette();
+			foreach ( array( 'base', 'background' ) as $slug ) {
+				if ( isset( $palette[ $slug ] ) ) {
+					$page = $palette[ $slug ];
+					break;
+				}
+			}
+			foreach ( array( 'primary', 'accent', 'accent-1' ) as $slug ) {
+				if ( isset( $palette[ $slug ] ) ) {
+					$accent = $palette[ $slug ];
+					$value  = 'var(--wp--preset--color--' . $slug . ',' . $accent . ')';
+					break;
+				}
+			}
+		}
+
+		$css = '--eeat-pt-accent:' . $value . ';';
+		if ( self::contrast( $accent, $page ) < 4.5 ) {
+			$css .= '--eeat-pt-accent-text:color-mix(in srgb,var(--eeat-pt-accent) 40%,currentcolor);';
+		}
+		if ( self::contrast( $accent, '#ffffff' ) < 4.5 ) {
+			$css .= '--eeat-pt-on-accent:#111;';
+		}
+		wp_add_inline_style( self::HANDLE, ':root{' . $css . '}' );
+	}
+
+	/**
+	 * The theme's palette, only plain hex colours: slug => colour.
+	 *
+	 * @return array<string, string>
+	 */
+	private static function theme_palette() {
+		$saved   = wp_get_global_settings( array( 'color', 'palette' ) );
+		$palette = array();
+		foreach ( array( 'theme', 'custom' ) as $origin ) {
+			$colors = is_array( $saved ) && isset( $saved[ $origin ] ) && is_array( $saved[ $origin ] ) ? $saved[ $origin ] : array();
+			foreach ( $colors as $color ) {
+				$hex = isset( $color['color'] ) ? sanitize_hex_color( (string) $color['color'] ) : '';
+				if ( $hex && isset( $color['slug'] ) ) {
+					$palette[ sanitize_key( $color['slug'] ) ] = $hex;
+				}
+			}
+		}
+		return $palette;
+	}
+
+	/**
+	 * Contrast ratio of two hex colours (WCAG): 1 to 21. Text needs 4.5.
+	 *
+	 * @param string $one Hex colour, 3 or 6 digits.
+	 * @param string $two Hex colour, 3 or 6 digits.
+	 * @return float
+	 */
+	public static function contrast( $one, $two ) {
+		$light = array();
+		foreach ( array( $one, $two ) as $color ) {
+			$hex = ltrim( $color, '#' );
+			if ( 3 === strlen( $hex ) ) {
+				$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+			}
+			$sum = 0.0;
+			foreach ( array( 0.2126, 0.7152, 0.0722 ) as $i => $weight ) {
+				$channel = hexdec( substr( $hex, $i * 2, 2 ) ) / 255;
+				$sum    += $weight * ( $channel <= 0.03928 ? $channel / 12.92 : pow( ( $channel + 0.055 ) / 1.055, 2.4 ) );
+			}
+			$light[] = $sum + 0.05;
+		}
+		return max( $light ) / min( $light );
 	}
 
 	/**
@@ -221,9 +305,15 @@ class Frontend extends Api {
 			// One sticky block, so nothing slides over the parts below it. When it is
 			// taller than the screen it scrolls on its own (see frontend.css).
 			$html = self::render_part( 'toc', $post_id, 'sidebar' )
-				. self::render_part( 'share', $post_id, 'sidebar' )
-				. self::render_part( 'related', $post_id, 'sidebar' );
+				. self::render_part( 'share', $post_id, 'sidebar' );
+			if ( 'below' !== self::get_setting( 'related_position', 'below' ) ) {
+				$html .= self::render_part( 'related', $post_id, 'sidebar' );
+			}
 			return '' !== $html ? '<div class="eeat-pt-sidebar__sticky">' . $html . '</div>' : '';
+		}
+
+		if ( 'below' === $group ) {
+			return 'below' === self::get_setting( 'related_position', 'below' ) ? self::render_part( 'related', $post_id, 'band' ) : '';
 		}
 
 		$html = '';
@@ -238,7 +328,7 @@ class Frontend extends Api {
 	 *
 	 * @param string $part    Part name (see PARTS).
 	 * @param int    $post_id Post ID.
-	 * @param string $context "inline" (in the post column) or "sidebar".
+	 * @param string $context "inline" (in the post column), "sidebar" or "band" (full width).
 	 * @return string
 	 */
 	public static function render_part( $part, $post_id, $context = 'inline' ) {
@@ -273,20 +363,36 @@ class Frontend extends Api {
 	 *
 	 * @param string               $part    Part name.
 	 * @param int                  $post_id Post ID.
-	 * @param string               $context "inline" or "sidebar".
+	 * @param string               $context "inline", "sidebar" or "band".
 	 * @param array<string, mixed> $data    Data::for_post().
 	 * @return string
 	 */
 	private static function render_part_html( $part, $post_id, $context, array $data ) {
 		$args = array(
 			'data'    => $data,
-			'context' => 'sidebar' === $context ? 'sidebar' : 'inline',
+			'context' => in_array( $context, array( 'sidebar', 'band' ), true ) ? $context : 'inline',
 		);
 
 		if ( 'toc' === $part ) {
 			$args['headings'] = Data::headings( $post_id );
 			if ( count( $args['headings'] ) < (int) self::get_setting( 'toc_min', 2 ) ) {
 				return '';
+			}
+			// The FAQ and sources follow the post, except where parts are placed by hand.
+			if ( 'manual' !== Data::placement() ) {
+				$extra = array(
+					'faq'     => __( 'Frequently asked questions', 'hs-eeat-single-post-template' ),
+					'sources' => __( 'Sources', 'hs-eeat-single-post-template' ),
+				);
+				foreach ( $extra as $name => $label ) {
+					if ( self::has_content( $name, $data ) ) {
+						$args['headings'][] = array(
+							'level' => 2,
+							'text'  => $label,
+							'id'    => 'eeat-pt-' . $name . '-' . (int) $post_id,
+						);
+					}
+				}
 			}
 		}
 		if ( 'related' === $part ) {
