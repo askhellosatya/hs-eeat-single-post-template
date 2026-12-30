@@ -306,14 +306,14 @@ class Frontend extends Api {
 			// taller than the screen it scrolls on its own (see frontend.css).
 			$html = self::render_part( 'toc', $post_id, 'sidebar' )
 				. self::render_part( 'share', $post_id, 'sidebar' );
-			if ( 'below' !== self::get_setting( 'related_position', 'below' ) ) {
+			if ( 'below' !== self::get_setting( 'related_position', 'sidebar' ) ) {
 				$html .= self::render_part( 'related', $post_id, 'sidebar' );
 			}
 			return '' !== $html ? '<div class="eeat-pt-sidebar__sticky">' . $html . '</div>' : '';
 		}
 
 		if ( 'below' === $group ) {
-			return 'below' === self::get_setting( 'related_position', 'below' ) ? self::render_part( 'related', $post_id, 'band' ) : '';
+			return 'below' === self::get_setting( 'related_position', 'sidebar' ) ? self::render_part( 'related', $post_id, 'band' ) : '';
 		}
 
 		$html = '';

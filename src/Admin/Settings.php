@@ -61,7 +61,7 @@ class Settings extends Api {
 							'auto'     => __( 'Inside the post content (keeps the theme\'s layout)', 'hs-eeat-single-post-template' ),
 							'manual'   => __( 'Only where I add the E-E-A-T section block', 'hs-eeat-single-post-template' ),
 						),
-						'description' => __( 'Replace the single post template uses the plugin\'s two-column layout: the post on the left, and a sticky table of contents and share buttons on the right, and related posts below. Inside the post content keeps your theme\'s layout and adds the parts before and after the text.', 'hs-eeat-single-post-template' ),
+						'description' => __( 'Replace the single post template uses the plugin\'s two-column layout: the post on the left, and a sticky table of contents, share buttons and related posts on the right. Inside the post content keeps your theme\'s layout and adds the parts before and after the text.', 'hs-eeat-single-post-template' ),
 					),
 					'image_position'    => array(
 						'type'        => 'select',
@@ -171,11 +171,10 @@ class Settings extends Api {
 					'related_position' => array(
 						'type'        => 'select',
 						'label'       => __( 'Related posts position', 'hs-eeat-single-post-template' ),
-						'default'     => 'below',
-						'upgrade'     => 'sidebar',
+						'default'     => 'sidebar',
 						'options'     => array(
-							'below'   => __( 'Full width, below the author box', 'hs-eeat-single-post-template' ),
 							'sidebar' => __( 'In the sidebar', 'hs-eeat-single-post-template' ),
+							'below'   => __( 'Full width, below the author box', 'hs-eeat-single-post-template' ),
 						),
 						'description' => __( 'Used by "Replace the single post template". If you edited that template in the Site Editor, reset it to see the full width section.', 'hs-eeat-single-post-template' ),
 					),

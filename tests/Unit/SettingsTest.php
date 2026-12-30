@@ -88,6 +88,6 @@ class SettingsTest extends TestCase {
 		Functions\when( 'get_option' )->justReturn( array() );
 		$new = Settings::get_settings();
 		$this->assertSame( 1, $new['theme_accent'] );
-		$this->assertSame( 'below', $new['related_position'] );
+		$this->assertSame( 'sidebar', $new['related_position'], 'Related posts stay in the sidebar.' );
 	}
 }

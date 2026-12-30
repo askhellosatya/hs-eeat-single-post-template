@@ -72,7 +72,7 @@ class Blocks extends Api {
 			'hs-eeat-single-post-template//' . self::TEMPLATE,
 			array(
 				'title'       => __( 'Single post with E-E-A-T', 'hs-eeat-single-post-template' ),
-				'description' => __( 'A two-column single post layout: title, summary and author details, disclosure, content, FAQ and author box, with a sticky table of contents and share buttons beside it and related posts below.', 'hs-eeat-single-post-template' ),
+				'description' => __( 'A two-column single post layout: title, summary and author details, disclosure, content, FAQ and author box, with a sticky table of contents, share buttons and related posts beside it.', 'hs-eeat-single-post-template' ),
 				'content'     => self::template_content(),
 				'post_types'  => Data::post_types(),
 			)

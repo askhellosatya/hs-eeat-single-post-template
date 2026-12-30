@@ -4,9 +4,9 @@
  * (Placement: Replace the single post template).
  *
  * Left: header (title, summary, author and dates, featured image), disclosure,
- * content, FAQ, sources and author box. Right: a sticky table of contents and
- * share buttons. Below, in full width: related posts, then comments. Uses the
- * theme's header and footer. Block themes use the block template from src/Blocks/Blocks.php.
+ * content, FAQ, sources and author box. Right: a sticky table of contents,
+ * share buttons and related posts (or full width below, see the setting
+ * "Related posts position"). Then comments. Uses the theme's header and footer. Block themes use the block template from src/Blocks/Blocks.php.
  *
  * Override: copy to <theme>/hs-eeat-single-post-template/single-post.php.
  *
