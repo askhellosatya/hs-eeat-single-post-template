@@ -8,6 +8,7 @@
 namespace HelloSatya\EEATPostTemplate\Tests\Integration;
 
 use HelloSatya\EEATPostTemplate\Api;
+use HelloSatya\EEATPostTemplate\Blocks\Patterns;
 use HelloSatya\EEATPostTemplate\Data;
 use HelloSatya\EEATPostTemplate\Frontend\Schema;
 
@@ -88,7 +89,8 @@ class LayoutTest extends \WP_UnitTestCase {
 		$this->assertStringContainsString( 'https://developer.wordpress.org/', $html );
 		$this->assertStringNotContainsString( 'javascript:', $html );
 		$this->assertLessThan( strpos( $html, 'The body.' ), strpos( $html, 'eeat-pt-summary' ), 'The summary comes first.' );
-		$this->assertGreaterThan( strpos( $html, 'The body.' ), strpos( $html, 'eeat-pt-faq' ), 'FAQ comes after the content.' );
+		$this->assertGreaterThan( strpos( $html, 'The body.' ), strpos( $html, 'class="eeat-pt-faq"' ), 'FAQ comes after the content.' );
+		$this->assertStringContainsString( 'href="#eeat-pt-faq-' . $this->post_id . '"', $html, 'The table of contents links to the FAQ.' );
 	}
 
 	public function test_headings_get_ids_that_the_table_of_contents_links_to() {
@@ -163,5 +165,26 @@ class LayoutTest extends \WP_UnitTestCase {
 		$this->assertSame( 'WordPress developer', $person['jobTitle'] );
 		$this->assertSame( array( 'WordPress', 'Hosting' ), $person['knowsAbout'] );
 		$this->assertSame( array( 'https://github.com/asha' ), $person['sameAs'] );
+	}
+
+	public function test_faq_pattern_on_a_page_prints_its_questions_as_schema() {
+		$page = self::factory()->post->create(
+			array(
+				'post_type'    => 'page',
+				'post_content' => Patterns::content(), // Details blocks before WordPress 6.9.
+			)
+		);
+
+		$this->assertStringContainsString( 'eeat-pt-faqs', $this->content_on_its_page( $page ) );
+
+		$questions = Data::content_faq( Patterns::content() );
+		$this->assertCount( 4, $questions );
+		$this->assertSame( 'What does it cost?', $questions[0]['q'] );
+		$this->assertStringContainsString( 'Start with the answer itself', $questions[0]['a'] );
+
+		$this->go_to( get_permalink( $page ) );
+		$printed = get_echo( array( new Schema(), 'output' ) );
+		$this->assertStringContainsString( '"FAQPage"', $printed );
+		$this->assertStringNotContainsString( '"BlogPosting"', $printed );
 	}
 }
