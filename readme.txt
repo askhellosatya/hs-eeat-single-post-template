@@ -4,7 +4,7 @@ Tags: author box, table of contents, faq schema, single post template, eeat
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.7
+Stable tag: 1.4.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -125,6 +125,12 @@ The plugin has no tracking and sends no data to its author. It can involve these
 6. The settings page.
 
 == Changelog ==
+
+= 1.4.0 =
+
+* Show a reading progress bar and highlight the current section in the table of contents (#27)
+* Add an FAQ pattern built with Accordion blocks, with FAQ schema read from the questions (#28)
+* Match the layout to the theme's colours, add a full-width option for related posts and details to the disclosure box (#29)
 
 = 1.3.7 =
 
